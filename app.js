@@ -1,27 +1,15 @@
 const express = require("express")
 const app = express()
+const newRouter = require("./routes/newRouter")
+const indexRouter = require("./routes/indexRouter")
+const messageRouter = require("./routes/messageRouter")
 
+app.use(express.static("public"))
 app.set("view engine", "ejs")
+app.use(express.urlencoded({ extended: true }))
 
-const messages = [
-  {
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date()
-  },
-  {
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date()
-  }
-];
-
-app.get("/", (req, res) => {
-    res.render("index", { title: "Mini Messageboard", messages: messages })
-})
-
-const newRouter = require("./routes/new")
-
+app.use("/", indexRouter)
 app.use("/new", newRouter)
+app.use("/messages", messageRouter)
 
 app.listen(3000)

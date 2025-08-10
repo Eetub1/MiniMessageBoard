@@ -1,0 +1,8 @@
+body {
+    background-color: aqua;
+}
+
+.messageContainer {
+    border: 1px solid black;
+    margin-bottom: 1rem;
+}

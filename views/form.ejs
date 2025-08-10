@@ -1,5 +1,17 @@
 <html>
     <body>
         <h1> <%= title %> </h1>
+        <form method="POST" action="/new">
+            <div>
+                <label for="">Name</label>
+                <input name="messageUser" type="text">
+            </div>
+
+            <div>
+                <label for="">Message</label>
+                <input name="messageText" type="text">
+            </div>
+            <button type="submit">Submit</button>
+        </form>
     </body>
 </html>
